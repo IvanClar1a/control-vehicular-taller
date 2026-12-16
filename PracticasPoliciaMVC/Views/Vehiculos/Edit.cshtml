@@ -1,0 +1,58 @@
+@model PracticasPoliciaMVC.DTOs.VehiculoDto
+@{
+    ViewData["Title"] = "Editar Vehículo";
+}
+
+<h2>Editar Vehículo</h2>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div class="mb-3">
+                <label asp-for="Patente" class="form-label"></label>
+                <input asp-for="Patente" class="form-control text-uppercase" />
+                <span asp-validation-for="Patente" class="text-danger"></span>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Marca" class="form-label"></label>
+                    <input asp-for="Marca" class="form-control" />
+                    <span asp-validation-for="Marca" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Modelo" class="form-label"></label>
+                    <input asp-for="Modelo" class="form-control" />
+                    <span asp-validation-for="Modelo" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Anio" class="form-label">Año</label>
+                    <input asp-for="Anio" class="form-control" type="number" />
+                    <span asp-validation-for="Anio" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="KilometrajeActual" class="form-label">Kilometraje</label>
+                    <input asp-for="KilometrajeActual" class="form-control" type="number" />
+                    <span asp-validation-for="KilometrajeActual" class="text-danger"></span>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label asp-for="Estado" class="form-label"></label>
+                    <select asp-for="Estado" class="form-select">
+                        <option value="Operativo">Operativo</option>
+                        <option value="En Taller">En Taller</option>
+                        <option value="Baja">Baja</option>
+                    </select>
+                </div>
+            </div>
+            <div class="mt-3">
+                <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

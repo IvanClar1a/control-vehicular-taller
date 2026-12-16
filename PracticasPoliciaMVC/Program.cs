@@ -1,5 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using PracticasPoliciaMVC.Data;
+//Registro repository y autoMapper
+using PracticasPoliciaMVC.Mappings;
+using PracticasPoliciaMVC.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,6 +11,9 @@ builder.Services.AddControllersWithViews();
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddScoped<IVehiculoRepository, VehiculoRepository>();
+builder.Services.AddAutoMapper(typeof(MappingProfile));
 
 var app = builder.Build();
 
