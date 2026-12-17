@@ -14,5 +14,7 @@ public class MappingProfile : Profile
 
         CreateMap<VehiculoDto, Vehiculo>()
             .ForMember(dest => dest.OrdenesTaller, opt => opt.Ignore());
+        
+        CreateMap<Repuesto, RepuestoDto>().ReverseMap();
     }
 }

@@ -1,0 +1,42 @@
+@model PracticasPoliciaMVC.DTOs.RepuestoDto
+@{
+    ViewData["Title"] = "Nuevo Repuesto";
+}
+
+<h2>Registrar Nuevo Repuesto</h2>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+            <div class="mb-3">
+                <label asp-for="Codigo" class="form-label">Código</label>
+                <input asp-for="Codigo" class="form-control text-uppercase" placeholder="Ej: FIL-001" />
+                <span asp-validation-for="Codigo" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Nombre" class="form-label"></label>
+                <input asp-for="Nombre" class="form-control" placeholder="Ej: Filtro de Aceite Hilux" />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="StockActual" class="form-label">Stock Actual</label>
+                    <input asp-for="StockActual" class="form-control" type="number" />
+                    <span asp-validation-for="StockActual" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="PrecioUnitario" class="form-label">Precio Unitario ($)</label>
+                    <input asp-for="PrecioUnitario" class="form-control" type="number" step="0.01" />
+                    <span asp-validation-for="PrecioUnitario" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="mt-3">
+                <button type="submit" class="btn btn-success">Guardar</button>
+                <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
