@@ -1,0 +1,37 @@
+@model PracticasPoliciaMVC.DTOs.OrdenTallerDto
+@{
+    ViewData["Title"] = "Nuevo Ingreso a Taller";
+}
+
+<h2>Registrar Ingreso a Taller</h2>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+            <div class="mb-3">
+                <label asp-for="VehiculoId" class="form-label">Vehículo</label>
+                <select asp-for="VehiculoId" asp-items="ViewBag.Vehiculos" class="form-select">
+                    <option value="">-- Seleccioná un vehículo --</option>
+                </select>
+                <span asp-validation-for="VehiculoId" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="KilometrajeIngreso" class="form-label">Kilometraje de Ingreso</label>
+                <input asp-for="KilometrajeIngreso" class="form-control" type="number" />
+                <span asp-validation-for="KilometrajeIngreso" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="FallaReportada" class="form-label">Falla Reportada</label>
+                <textarea asp-for="FallaReportada" class="form-control" rows="3" placeholder="Ej: Pérdida de aceite, frenos desgastados..."></textarea>
+                <span asp-validation-for="FallaReportada" class="text-danger"></span>
+            </div>
+            <div class="mt-3">
+                <button type="submit" class="btn btn-success">Abrir Orden</button>
+                <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
